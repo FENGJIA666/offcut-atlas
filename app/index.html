@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed"><title>Offcut Atlas · Paper strip planner</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+  <script src="planner.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a href="#setup" class="skip">Skip to cut setup</a>
+<header class="masthead"><div class="wrap mast-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Offcut Atlas</div><nav aria-label="Planner tools"><a id="method-link" href="#method">Method</a><button type="button" id="print" class="print-button">Print plan <span aria-hidden="true">↗</span></button></nav></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="page-title"><div><h1 id="page-title">Paper strip planner<span>.</span></h1><p>Lay out a workshop order across shelf offcuts and fresh stock. See how much paper each cutting order uses.</p></div><div class="still-life" aria-hidden="true"><div class="shadow-strip"></div><div class="paper sienna"></div><div class="paper mint"></div><div class="paper ruler"></div></div></section>
+<p id="print-error" hidden></p>
+<div class="workbench">
+<section id="setup" class="panel setup" aria-labelledby="setup-title"><div class="panel-title"><h2 id="setup-title">Cut setup</h2><button type="button" id="reset" class="text-button">Reset example</button></div>
+<form id="settings" novalidate><fieldset><legend>Paper stock</legend><label for="stock">New strip length</label><div class="unit"><input id="stock" type="number" min="1" max="1000000" step="1" required><span>mm</span></div>
+<label for="offcuts">Shelf offcuts</label><input id="offcuts" type="text" autocomplete="off" placeholder="e.g. 452, 300" aria-describedby="offcut-help"><small id="offcut-help">Lengths in mm, separated by commas.</small>
+<div class="split"><div><label for="kerf">Cut loss</label><div class="unit"><input id="kerf" type="number" min="0" step="1" required><span>mm</span></div></div><div><label for="threshold">Keep tails from</label><div class="unit"><input id="threshold" type="number" min="0" step="1" required><span>mm</span></div></div></div></fieldset>
+<fieldset class="orders"><legend>Cut order</legend><div class="order-labels" aria-hidden="true"><span>Length (mm)</span><span>Quantity</span></div><div id="order-rows"></div><button type="button" id="add" class="text-button add">+ Add cut</button></fieldset>
+<p id="pending" class="layout-note" role="status" hidden></p><p id="error" class="error" role="alert" hidden></p><button class="primary" type="submit">Calculate plan <span aria-hidden="true">→</span></button>
+</form><button class="zero-link" id="zero" type="button">Try a zero-saving example <span aria-hidden="true">↗</span></button></section>
+<div class="output" id="result" aria-labelledby="result-title"><section class="summary" aria-label="Estimated savings"><div class="summary-top"><div><h2 id="result-title">Material forecast</h2><div class="main-stat"><strong id="saved">1</strong><span id="saved-label">new strip saved</span></div></div><span class="forecast-icon" aria-hidden="true">↘</span></div><p id="forecast-detail"></p><div class="stats"><div><span>Fresh strips</span><strong id="stock-stat"></strong></div><div><span>Waste <small>(mm)</small></span><strong id="waste-stat"></strong></div><div><span>Parts ordered</span><strong id="piece-stat"></strong></div></div></section>
+<p id="status" class="visually-hidden" aria-live="polite"></p>
+<section class="panel map-panel" aria-labelledby="map-title"><div class="panel-title map-title"><h2 id="map-title">Strip layout</h2><div class="view-switch" role="group" aria-label="Layout to display"><button id="best" type="button" aria-pressed="true">Recommended</button><button id="base" type="button" aria-pressed="false">Input order</button></div></div><div class="map-key"><span><i class="part-key"></i>Ordered part</span><span><i class="reuse-key"></i>Keep</span><span><i class="scrap-key"></i>Scrap</span><span><i class="kerf-key"></i>Cut loss</span></div><div id="bars"></div><p id="layout-note" class="layout-note"></p></section>
+<section class="panel balance" aria-labelledby="balance-title"><div class="panel-title"><h2 id="balance-title">Material balance</h2><span class="unit-label">Millimetres</span></div><table><thead><tr><th scope="col">Material</th><th scope="col">Input order</th><th scope="col">Recommended</th></tr></thead><tbody id="totals"></tbody></table></section>
+</div></div>
+<details id="method" class="method"><summary>How the planner works</summary><div><p><strong>One width, whole millimetres.</strong> Each part comes from a single straight strip with two usable ends. Enter the measured material removed per separating cut. Use 0 mm for a lossless cut. Taking the exact remaining length needs no cut.</p><p><strong>Two cutting orders.</strong> Input order fills one strip at a time. When a part no longer fits, it tries the first unused shelf offcut that fits, then opens fresh stock. Best-fit tries longer pieces first and picks the tightest available space across all stock already on the bench before opening a fresh strip.</p><p><strong>What gets counted.</strong> Both methods start with the same shelf inventory. Untouched shelf stock stays in inventory. A tail from a used strip is kept at or above your threshold. Shorter cut tails and cut losses count as waste. The recommendation uses fewer fresh strips, then less waste on ties. A heuristic can miss the best possible layout.</p><p><strong>Reading the forecast.</strong> The comparison models one batch with your measurements. Measure the tails after cutting to compare the forecast with your workshop result.</p></div></details>
+</main><footer class="wrap"><span>Offcut Atlas</span><span>Workshop paper planner</span></footer>
+<noscript><p class="no-js">Enable JavaScript to calculate a cut plan.</p></noscript>
+</body></html>
